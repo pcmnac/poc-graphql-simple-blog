@@ -3,3 +3,10 @@
 /npm-debug.log
 /node_modules
 .DS_Store
+.env
+.env.*
+!.env.example
+coverage
+.idea
+.vscode
+*.log

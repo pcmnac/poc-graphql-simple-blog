@@ -1,26 +1,18 @@
-FROM alpine:3.4
+# Node 24 LTS on Alpine, pinned by digest (Dependabot's docker ecosystem bumps tag and digest together).
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
 
-# File Author / Maintainer
-LABEL authors="Zouhir Chahoud <zouhir@zouhir.org>"
+ENV NODE_ENV=production
+WORKDIR /app
 
-# Update & install required packages
-RUN apk add --update nodejs bash git
+# Production dependencies only; lifecycle scripts stay disabled (see .npmrc).
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --omit=dev
 
-# Install app dependencies
-COPY package.json /www/package.json
-RUN cd /www; npm install
+COPY src ./src
 
-# Copy app source
-COPY . /www
+# Same port as the default of the `PORT` setting; override both together.
+ENV PORT=8080
+EXPOSE 8080
 
-# Set work directory to /www
-WORKDIR /www
-
-# set your port
-ENV PORT 8080
-
-# expose the port to outside world
-EXPOSE  8080
-
-# start command as per package.json
-CMD ["npm", "start"]
+USER node
+CMD ["node", "src/server.js"]
