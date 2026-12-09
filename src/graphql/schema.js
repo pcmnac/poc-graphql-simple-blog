@@ -1,6 +1,6 @@
 import { buildSchema } from 'graphql';
 
-export default buildSchema(`
+export const schema = buildSchema(`
     type Query {
         hello: String
         posts: [Post]
@@ -18,7 +18,6 @@ export default buildSchema(`
 
     type Comment {
         id: Int!
-        "teste"
         post: Post
         name: String!
         body: String!
