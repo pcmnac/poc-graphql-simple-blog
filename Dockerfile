@@ -1,5 +1,5 @@
 # Node 24 LTS on Alpine, pinned by digest (Dependabot's docker ecosystem bumps tag and digest together).
-FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 
 ENV NODE_ENV=production
 WORKDIR /app
