@@ -4,11 +4,11 @@ A proof of concept of a simple blog **GraphQL API** (posts, comments, users). It
 [JSONPlaceholder](https://jsonplaceholder.typicode.com) as its data store (REST, fake, writes are not persisted)
 and compares four ways of writing resolvers. Two sample clients talk to it:
 
-| Repo | What | Dev port | Endpoint |
-| --- | --- | --- | --- |
-| this one | GraphQL API (Node/Express) | 8080 | `POST http://localhost:8080/graphql` |
-| [poc-graphql-simple-blog-client-react-apollo](https://github.com/pcmnac/poc-graphql-simple-blog-client-react-apollo) | React + Apollo Client | 3000 | calls the API above |
-| [poc-graphql-simple-blog-client-angular-apollo](https://github.com/pcmnac/poc-graphql-simple-blog-client-angular-apollo) | Angular + Apollo Angular | 4200 | calls the API above |
+| Repo                                                                                                                     | What                       | Dev port | Endpoint                             |
+| ------------------------------------------------------------------------------------------------------------------------ | -------------------------- | -------- | ------------------------------------ |
+| this one                                                                                                                 | GraphQL API (Node/Express) | 8080     | `POST http://localhost:8080/graphql` |
+| [poc-graphql-simple-blog-client-react-apollo](https://github.com/pcmnac/poc-graphql-simple-blog-client-react-apollo)     | React + Apollo Client      | 3000     | calls the API above                  |
+| [poc-graphql-simple-blog-client-angular-apollo](https://github.com/pcmnac/poc-graphql-simple-blog-client-angular-apollo) | Angular + Apollo Angular   | 4200     | calls the API above                  |
 
 ## Running the three together
 
@@ -53,18 +53,52 @@ query getPost {
     id
     title
     body
-    author { name address { street suite city zipcode geo { lat lng } } }
-    comments { name email post { id } }
+    author {
+      name
+      address {
+        street
+        suite
+        city
+        zipcode
+        geo {
+          lat
+          lng
+        }
+      }
+    }
+    comments {
+      name
+      email
+      post {
+        id
+      }
+    }
   }
 }
 
 query getUsers {
   hello
-  users { id name nombre: name username posts { id title author { id name } } }
+  users {
+    id
+    name
+    nombre: name
+    username
+    posts {
+      id
+      title
+      author {
+        id
+        name
+      }
+    }
+  }
 }
 
 mutation addComment($comment: CommentInput!) {
-  addComment(postId: 1, comment: $comment) { id name }
+  addComment(postId: 1, comment: $comment) {
+    id
+    name
+  }
 }
 ```
 
@@ -80,15 +114,15 @@ The schema is in [`src/graphql/schema.js`](./src/graphql/schema.js): `hello`, `p
 All settings are environment variables, all optional; see [`.env.example`](./.env.example) for the full list with defaults
 (Node does not read `.env` by itself: `node --env-file=.env src/server.js`).
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `PORT` | `8080` | Listening port |
-| `UPSTREAM_API_URL` | `https://jsonplaceholder.typicode.com` | REST data store (`API` is still accepted as the old name) |
-| `CORS_ORIGINS` | `http://localhost:3000,http://localhost:4200` | Allowed browser origins (no wildcard) |
-| `NODE_ENV` | `development` | `production` turns introspection off and uses combined logs |
-| `RESOLVER` | `dataloader` | `dataloader`, `spread`, `class` or `ad-hoc` |
-| `MAX_QUERY_DEPTH` / `MAX_BODY_KB` | `10` / `100` | Query depth and request body limits |
-| `RATE_LIMIT_PER_MINUTE` | `120` | Per client IP; `0` disables |
+| Variable                          | Default                                       | Purpose                                                     |
+| --------------------------------- | --------------------------------------------- | ----------------------------------------------------------- |
+| `PORT`                            | `8080`                                        | Listening port                                              |
+| `UPSTREAM_API_URL`                | `https://jsonplaceholder.typicode.com`        | REST data store (`API` is still accepted as the old name)   |
+| `CORS_ORIGINS`                    | `http://localhost:3000,http://localhost:4200` | Allowed browser origins (no wildcard)                       |
+| `NODE_ENV`                        | `development`                                 | `production` turns introspection off and uses combined logs |
+| `RESOLVER`                        | `dataloader`                                  | `dataloader`, `spread`, `class` or `ad-hoc`                 |
+| `MAX_QUERY_DEPTH` / `MAX_BODY_KB` | `10` / `100`                                  | Query depth and request body limits                         |
+| `RATE_LIMIT_PER_MINUTE`           | `120`                                         | Per client IP; `0` disables                                 |
 
 ## Architecture and decisions
 
