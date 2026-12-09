@@ -39,7 +39,7 @@
     "express": "^4.16.3",
     "express-graphql": "^0.6.12",
     "graphql": "^0.13.2",
-    "morgan": "^1.9.0",
+    "morgan": "^1.12.1",
     "resource-router-middleware": "^0.6.0"
   },
   "devDependencies": {
